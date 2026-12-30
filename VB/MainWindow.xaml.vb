@@ -68,7 +68,7 @@ Namespace DXSample
     Public Class ContactValidator
 
         Public Shared Function ValidateString(ByVal value As Object) As ValidationResult
-            If value Is Nothing OrElse value.ToString().Length > 25 Then Return New ValidationResult("Value is too long")
+            If value IsNot Nothing AndAlso value.ToString().Length > 25 Then Return New ValidationResult("Value is too long")
             Return ValidationResult.Success
         End Function
     End Class
